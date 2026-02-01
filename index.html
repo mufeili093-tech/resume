@@ -1,0 +1,100 @@
+     1	<!DOCTYPE html>
+     2	<html lang="en">
+     3	<head>
+     4	    <meta charset="UTF-8">
+     5	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6	    <title>Mufei Li | Technical Project Manager</title>
+     7	    
+     8	    <!-- Tailwind CSS -->
+     9	    <script src="https://cdn.tailwindcss.com"></script>
+    10	    
+    11	    <!-- Vue 3 -->
+    12	    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    13	    
+    14	    <!-- GSAP -->
+    15	    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    16	    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    17	    
+    18	    <!-- Google Fonts -->
+    19	    <link rel="preconnect" href="https://fonts.googleapis.com">
+    20	    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    21	    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    22	    
+    23	    <script>
+    24	        tailwind.config = {
+    25	            theme: {
+    26	                extend: {
+    27	                    colors: {
+    28	                        'void': '#050505',
+    29	                        'void-light': '#0a0a0a',
+    30	                        'acid': '#CCFF00',
+    31	                        'acid-dim': '#99CC00',
+    32	                        'cream': '#F0F0F0',
+    33	                        'cream-dim': '#A0A0A0',
+    34	                    },
+    35	                    fontFamily: {
+    36	                        'sans': ['Inter', 'sans-serif'],
+    37	                        'display': ['Space Grotesk', 'sans-serif'],
+    38	                    },
+    39	                    animation: {
+    40	                        'marquee': 'marquee 30s linear infinite',
+    41	                        'marquee-reverse': 'marquee-reverse 30s linear infinite',
+    42	                        'float': 'float 6s ease-in-out infinite',
+    43	                        'pulse-slow': 'pulse 4s ease-in-out infinite',
+    44	                    },
+    45	                    keyframes: {
+    46	                        marquee: {
+    47	                            '0%': { transform: 'translateX(0%)' },
+    48	                            '100%': { transform: 'translateX(-50%)' },
+    49	                        },
+    50	                        'marquee-reverse': {
+    51	                            '0%': { transform: 'translateX(-50%)' },
+    52	                            '100%': { transform: 'translateX(0%)' },
+    53	                        },
+    54	                        float: {
+    55	                            '0%, 100%': { transform: 'translateY(0px)' },
+    56	                            '50%': { transform: 'translateY(-20px)' },
+    57	                        },
+    58	                    },
+    59	                }
+    60	            }
+    61	        }
+    62	    </script>
+    63	    
+    64	    <style>
+    65	        /* Noise Texture Overlay */
+    66	        .noise-overlay {
+    67	            position: fixed;
+    68	            top: 0;
+    69	            left: 0;
+    70	            width: 100%;
+    71	            height: 100%;
+    72	            pointer-events: none;
+    73	            z-index: 9999;
+    74	            opacity: 0.03;
+    75	            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    76	        }
+    77	        
+    78	        /* Custom Cursor */
+    79	        .custom-cursor {
+    80	            position: fixed;
+    81	            width: 20px;
+    82	            height: 20px;
+    83	            border: 1px solid #CCFF00;
+    84	            border-radius: 50%;
+    85	            pointer-events: none;
+    86	            z-index: 10000;
+    87	            mix-blend-mode: difference;
+    88	            transition: transform 0.15s ease-out, width 0.2s ease, height 0.2s ease;
+    89	            transform: translate(-50%, -50%);
+    90	        }
+    91	        
+    92	        .custom-cursor.hover {
+    93	            width: 60px;
+    94	            height: 60px;
+    95	            background: rgba(204, 255, 0, 0.1);
+    96	        }
+    97	        
+    98	        /* Glassmorphism */
+    99	        .glass {
+   100	            background: rgba(255, 255, 255, 0.03);
